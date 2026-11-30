@@ -489,6 +489,7 @@ ani_boolean ani_set_value_sync_ext(
         SETTING_LOG_ERROR("asyncCallbackInfo is null");
         return false;
     }
+    asyncCallbackInfo->useSilent = true;
     asyncCallbackInfo->key = unwrap_string_from_js(env, key);
     asyncCallbackInfo->tableName = unwrap_string_from_js(env, domainName);
     asyncCallbackInfo->dataShareHelper =
@@ -536,27 +537,34 @@ void SetValueExecuteExt(ani_env *env, void *data, const std::string setValue)
 
     std::string callerBundle = OHOS::Settings::BundleUtil::GetCurrentBundleName();
     std::string timestampStr = OHOS::Settings::GetCurrentTimestampStr();
-    auto bucketWithDfx = OHOS::Settings::BuildDataShareBucket(
-        asyncCallbackInfo->key, setValue, callerBundle, timestampStr, true);
+    auto bucketWithoutDfx = OHOS::Settings::BuildDataShareBucket(
+        asyncCallbackInfo->key, setValue, callerBundle, timestampStr, false);
 
-    // update first.
-    int retInt = asyncCallbackInfo->dataShareHelper->Update(uri, predicates, bucketWithDfx);
-    SETTING_LOG_WARN("update ret: %{public}d", retInt);
-    if (retInt <= 0) {
-        // retry to insert.
-        retInt = asyncCallbackInfo->dataShareHelper->Insert(uri, bucketWithDfx);
-        SETTING_LOG_ERROR("insert ret: %{public}d", retInt);
-    }
-    if (retInt <= 0) {
-        SETTING_LOG_WARN("SVE dfx retry, k=%{public}s", asyncCallbackInfo->key.c_str());
-        auto bucketWithoutDfx = OHOS::Settings::BuildDataShareBucket(
-            asyncCallbackInfo->key, setValue, callerBundle, timestampStr, false);
-        retInt = asyncCallbackInfo->dataShareHelper->Update(uri, predicates, bucketWithoutDfx);
+    int retInt = -1;
+    if (asyncCallbackInfo->useSilent) {
+        // silent access: update then insert, try with dfx first and retry without dfx
+        auto bucketWithDfx = OHOS::Settings::BuildDataShareBucket(
+            asyncCallbackInfo->key, setValue, callerBundle, timestampStr, true);
+        retInt = asyncCallbackInfo->dataShareHelper->Update(uri, predicates, bucketWithDfx);
+        SETTING_LOG_WARN("update ret: %{public}d", retInt);
         if (retInt <= 0) {
-            retInt = asyncCallbackInfo->dataShareHelper->Insert(uri, bucketWithoutDfx);
+            SETTING_LOG_WARN("SVE dfx retry, k=%{public}s", asyncCallbackInfo->key.c_str());
+            retInt = asyncCallbackInfo->dataShareHelper->Update(uri, predicates, bucketWithoutDfx);
         }
         if (retInt <= 0) {
-            SETTING_LOG_ERROR("SVE retry f, k=%{public}s, r=%{public}d", asyncCallbackInfo->key.c_str(), retInt);
+            retInt = asyncCallbackInfo->dataShareHelper->Insert(uri, bucketWithDfx);
+        }
+        if (retInt <= 0) {
+            retInt = asyncCallbackInfo->dataShareHelper->Insert(uri, bucketWithoutDfx);
+            SETTING_LOG_ERROR("insert ret: %{public}d", retInt);
+        }
+    } else {
+        // non-silent access: use data without dfx, update then insert
+        retInt = asyncCallbackInfo->dataShareHelper->Update(uri, predicates, bucketWithoutDfx);
+        SETTING_LOG_WARN("update ret: %{public}d", retInt);
+        if (retInt <= 0) {
+            retInt = asyncCallbackInfo->dataShareHelper->Insert(uri, bucketWithoutDfx);
+            SETTING_LOG_ERROR("insert ret: %{public}d", retInt);
         }
     }
     if (retInt > 0 && !asyncCallbackInfo->useSilent) {

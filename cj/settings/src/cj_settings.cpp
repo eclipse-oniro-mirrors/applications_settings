@@ -146,23 +146,24 @@ bool SetValueExecuteExt(SettingsInfo* info, const std::string setValue, int32_t*
 
     std::string callerBundle = OHOS::Settings::BundleUtil::GetCurrentBundleName();
     std::string timestampStr = OHOS::Settings::GetCurrentTimestampStr();
+    auto bucketWithoutDfx = OHOS::Settings::BuildDataShareBucket(
+        info->key, setValue, callerBundle, timestampStr, false);
+
+    // silent access: update then insert, try with dfx first and retry without dfx
     auto bucketWithDfx = OHOS::Settings::BuildDataShareBucket(
         info->key, setValue, callerBundle, timestampStr, true);
-
     int32_t retInt = info->dataShareHelper->Update(uri, predicates, bucketWithDfx);
     LOGD("update ret: %{public}d", retInt);
     if (retInt <= 0) {
-        retInt = info->dataShareHelper->Insert(uri, bucketWithDfx);
-        LOGD("insert ret: %{public}d", retInt);
+        LOGI("SVE dfx retry, k=%{public}s", info->key.c_str());
+        retInt = info->dataShareHelper->Update(uri, predicates, bucketWithoutDfx);
     }
     if (retInt <= 0) {
-        LOGI("SVE dfx retry, k=%{public}s", info->key.c_str());
-        auto bucketWithoutDfx = OHOS::Settings::BuildDataShareBucket(
-            info->key, setValue, callerBundle, timestampStr, false);
-        retInt = info->dataShareHelper->Update(uri, predicates, bucketWithoutDfx);
-        if (retInt <= 0) {
-            retInt = info->dataShareHelper->Insert(uri, bucketWithoutDfx);
-        }
+        retInt = info->dataShareHelper->Insert(uri, bucketWithDfx);
+    }
+    if (retInt <= 0) {
+        retInt = info->dataShareHelper->Insert(uri, bucketWithoutDfx);
+        LOGD("insert ret: %{public}d", retInt);
         if (retInt <= 0) {
             LOGE("SVE retry f, k=%{public}s, r=%{public}d", info->key.c_str(), retInt);
         }
