@@ -13,15 +13,18 @@
  * limitations under the License.
  */
 
+#include <mutex>
 #include "include/napi_bundle_util.h"
 
 namespace OHOS {
 namespace Settings {
 std::string BundleUtil::versionName = "";
 std::string BundleUtil::bundleName = "";
+static std::mutex g_bundleInfoMutex;
 
 void BundleUtil::InitCurrentBundleInfo()
 {
+    std::lock_guard<std::mutex> lock(g_bundleInfoMutex);
     if (!bundleName.empty() || !versionName.empty()) {
         SETTING_LOG_INFO("bundleInfo is already init");
         return;
@@ -54,12 +57,14 @@ void BundleUtil::InitCurrentBundleInfo()
 std::string BundleUtil::GetCurrentBundleName()
 {
     InitCurrentBundleInfo();
+    std::lock_guard<std::mutex> lock(g_bundleInfoMutex);
     return bundleName;
 }
 
 std::string BundleUtil::GetCurrentVersionName()
 {
     InitCurrentBundleInfo();
+    std::lock_guard<std::mutex> lock(g_bundleInfoMutex);
     return versionName;
 }
 }

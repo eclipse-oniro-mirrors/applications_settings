@@ -179,9 +179,15 @@ namespace Settings {
     void CleanObserverMap(std::string key)
     {
         std::lock_guard<std::recursive_mutex> lockGuard(g_observerMapMutex);
-        g_observerMap[key]->toBeDelete = true;
-        g_observerMap[key] = nullptr;
-        g_observerMap.erase(key);
+        auto iter = g_observerMap.find(key);
+        if (iter == g_observerMap.end()) {
+            SETTING_LOG_WARN("%{public}s, observer not found.", __func__);
+            return;
+        }
+        if (iter->second != nullptr) {
+            iter->second->toBeDelete = true;
+        }
+        g_observerMap.erase(iter);
     }
 
     void CleanUp(void* data)
@@ -314,8 +320,10 @@ namespace Settings {
             return wrap_bool_to_js(env, false);
         }
         
-        if (g_observerMap[observerMapKey] == nullptr) {
-            g_observerMap.erase(observerMapKey);
+        sptr<SettingsObserver> observer = g_observerMap[observerMapKey];
+        if (observer == nullptr || observer->cbInfo == nullptr) {
+            SETTING_LOG_ERROR("%{public}s, observer is invalid.", __func__);
+            CleanObserverMap(observerMapKey);
             return wrap_bool_to_js(env, false);
         }
         auto contextS = OHOS::AbilityRuntime::GetStageModeContext(env, args[PARAM0]);
@@ -329,10 +337,14 @@ namespace Settings {
             return wrap_bool_to_js(env, false);
         }
         std::string strUri = GetStageUriStr(tableName, GetObserverIdStr(), observerMapKey);
-        napi_remove_env_cleanup_hook(env, CleanUp, g_observerMap[observerMapKey]->cbInfo);
-        napi_delete_reference(g_observerMap[observerMapKey]->cbInfo->env,
-            g_observerMap[observerMapKey]->cbInfo->callbackRef);
-        dataShareHelper->UnregisterObserver(OHOS::Uri(strUri), g_observerMap[observerMapKey]);
+        napi_remove_env_cleanup_hook(env, CleanUp, observer->cbInfo);
+        if (observer->cbInfo == nullptr) {
+            SETTING_LOG_ERROR("%{public}s, cbInfo is invalid after remove hook.", __func__);
+            CleanObserverMap(observerMapKey);
+            return wrap_bool_to_js(env, false);
+        }
+        napi_delete_reference(observer->cbInfo->env, observer->cbInfo->callbackRef);
+        dataShareHelper->UnregisterObserver(OHOS::Uri(strUri), observer);
         dataShareHelper->Release();
         CleanObserverMap(observerMapKey);
 		
