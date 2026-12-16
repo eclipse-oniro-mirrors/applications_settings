@@ -138,6 +138,8 @@ struct SettingsHome {
     [NavEntryKey.WIFI_MENU_ENTRY, this.loadWifiPasswordSettings],
     [NavEntryKey.WIFI_MENU_CONFIG_ENTRY, this.loadWifiConfigSettings],
     [NavEntryKey.BIOMETRICS_PASSWORD_ENTRY, this.loadBiometricsAndPasswordSettings],
+    [NavEntryKey.FINGERPRINT_SETTING_ENTRY, this.loadFingerprintSettings],
+    [NavEntryKey.FACE_SETTING_ENTRY, this.loadFaceSettings],
     [NavEntryKey.AOD_SETTINGS_ENTRY, this.loadAodSettings],
     [NavEntryKey.AOD_STYLE_ENTRY, this.loadAodStyle],
     [NavEntryKey.OOBE_UI_EXTENSION_WIFI_ENTRY, this.loadOobeWifiSettings],
@@ -923,6 +925,16 @@ struct SettingsHome {
     let wifiConfigSettingsLoader = await import('../wifi/WifiConfigSetting');
     DynamicLoader.getInstance().loaderMap.set(NavEntryKey.WIFI_MENU_CONFIG_ENTRY,
       wifiConfigSettingsLoader.WifiConfigSettingLoader);
+  }
+
+  private async loadFingerprintSettings(): Promise<void> {
+    const loader = await import('../biometricsandpassword/module/fingerprint/Fingerprint');
+    DynamicLoader.getInstance().loaderMap.set(NavEntryKey.FINGERPRINT_SETTING_ENTRY, loader.FingerprintLoader);
+  }
+
+  private async loadFaceSettings(): Promise<void> {
+    const loader = await import('../biometricsandpassword/module/face/Face');
+    DynamicLoader.getInstance().loaderMap.set(NavEntryKey.FACE_SETTING_ENTRY, loader.FaceLoader);
   }
 
   private async loadBiometricsAndPasswordSettings(): Promise<void> {

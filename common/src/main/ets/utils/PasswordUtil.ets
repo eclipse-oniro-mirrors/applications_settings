@@ -14,6 +14,7 @@
  */
 
 import util from '@ohos.util';
+import { userAuth } from '@kit.UserAuthenticationKit';
 import { BusinessError } from '@ohos.base';
 import buffer from '@ohos.buffer';
 import osAccount from '@ohos.account.osAccount'
@@ -287,6 +288,72 @@ interface credentialData {
  */
 export class PasswordUtil {
   private static userIdentityManager: osAccount.UserIdentityManager = new osAccount.UserIdentityManager();
+
+
+  static isBiometricSupported(authType: osAccount.AuthType): boolean {
+    const type = authType === osAccount.AuthType.FACE ?
+      userAuth.UserAuthType.FACE : userAuth.UserAuthType.FINGERPRINT;
+    try {
+      userAuth.getAvailableStatus(type, userAuth.AuthTrustLevel.ATL1);
+      LogUtil.info(`${TAG} biometric availability type=${authType}, supported=true`);
+      return true;
+    } catch (error) {
+      const code = (error as BusinessError).code;
+      const supported = code === 12500010 || code === 12500013;
+      LogUtil.info(`${TAG} biometric availability type=${authType}, code=${code}, supported=${supported}`);
+      return supported;
+    }
+  }
+
+  static async getBiometricCredentials(authType: osAccount.AuthType): Promise<osAccount.EnrolledCredInfo[]> {
+    return PasswordUtil.userIdentityManager.getAuthInfo(authType);
+  }
+
+  static async authenticateBiometricManagement(): Promise<boolean> {
+    PasswordUtil.closeSession();
+    SecurityContext.getInstance().setToken(new Uint8Array(0));
+    const challenge = await PasswordUtil.userIdentityManager.openSession();
+    SecurityContext.getInstance().setChallenge(challenge);
+    return new Promise<boolean>((resolve) => {
+      try {
+        const instance = userAuth.getUserAuthInstance({
+          challenge: challenge,
+          authType: [userAuth.UserAuthType.PIN],
+          authTrustLevel: userAuth.AuthTrustLevel.ATL4
+        }, { title: ResourceUtil.getStringSync($r('app.string.biometric_verify_password')) });
+        instance.on('result', {
+          onResult: (result: userAuth.UserAuthResult) => {
+            instance.off('result');
+            if (result.result === 12500000 && result.token) {
+              SecurityContext.getInstance().setToken(result.token);
+              resolve(true);
+            } else {
+              PasswordUtil.finishBiometricManagement();
+              resolve(false);
+            }
+          }
+        });
+        instance.start();
+      } catch (error) {
+        PasswordUtil.finishBiometricManagement();
+        resolve(false);
+      }
+    });
+  }
+
+  static enrollFace(callback: osAccount.IIdmCallback): void {
+    PasswordUtil.userIdentityManager.addCredential({
+      credType: osAccount.AuthType.FACE,
+      credSubType: osAccount.AuthSubType.FACE_2D,
+      token: SecurityContext.getInstance().getToken()
+    }, callback);
+  }
+
+  static finishBiometricManagement(): void {
+    PasswordUtil.cancelEnrollFingerprint();
+    PasswordUtil.closeSession();
+    SecurityContext.getInstance().setToken(new Uint8Array(0));
+  }
 
   /**
    * 将字符串转码为 Uint8Array
@@ -1126,6 +1193,7 @@ export class PasswordUtil {
       PasswordUtil.userIdentityManager?.addCredential(credInfo, callback);
     } catch (e) {
       LogUtil.error(`${TAG} finger.addCredential exception: ${(e as BusinessError).code}`);
+      callback.onResult((e as BusinessError).code, {});
     }
   }
 

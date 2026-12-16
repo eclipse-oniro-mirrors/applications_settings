@@ -285,25 +285,18 @@ export class ExportPageController {
   }
 
   fingerPrintRoute(pathInfos: NavPathStack): void {
-    import('@ohos/settings.common/src/main/ets/utils/SecurityUtil').then(async (util) => {
-      const isSupport: boolean = await util.SecurityUtil.isSupportFingerPrint();
-      if (!isSupport) {
-        return;
+    this.biometricRoute(pathInfos, NavEntryKey.FINGERPRINT_SETTING_ENTRY);
+  }
+
+  private biometricRoute(pathInfos: NavPathStack, entryKey: string): void {
+    PasswordUtil.hasPinPassword((hasPinPassword) => {
+      if (hasPinPassword) {
+        this.pushName(pathInfos, entryKey, undefined);
+      } else {
+        this.pushName(pathInfos, PasswordManager.getEntryKey(),
+          new PushParam(new CreatePwdParams('', entryKey)));
       }
-      PasswordUtil.hasPinPassword((hasPinPassword) => {
-        if (hasPinPassword) {
-          LogUtil.info(`${TAG} has pin password, router to check psd page`);
-          let params: CheckPwdParams = new CheckPwdParams(CHECK_PASSWORD_ENTRY_FLAG,
-            NavEntryKey.UNDER_SCREEN_FINGERPRINT_INTRO_ENTRY);
-          this.pushName(pathInfos, NavEntryKey.CHECK_PSD_ENTRY, new PushParam(params));
-        } else {
-          LogUtil.info(`${TAG} without pin password, router to create pin page`);
-          let params: CreatePwdParams = new CreatePwdParams(CREATE_PASSWORD_ENTRY_FLAG,
-            NavEntryKey.UNDER_SCREEN_FINGERPRINT_INTRO_ENTRY);
-          this.pushName(pathInfos, PasswordManager.getEntryKey(), new PushParam(params));
-        }
-      });
-    })
+    });
   }
 
   /* instrument ignore next */
@@ -346,24 +339,7 @@ export class ExportPageController {
 
   /* instrument ignore next */
   async faceRecordRoute(pathInfos: NavPathStack): Promise<void> {
-    // const userAuthModel = await import('@hw-hmos/settings-face-auth/src/main/ets/faceauth/Model/UserAuthModel');
-    // const faceAuthPromise = userAuthModel.default.isSupportFaceAuth();
-    // faceAuthPromise.then(isSupport => {
-    //   if (!isSupport) {
-    //     return;
-    //   }
-    //   PasswordUtil.hasPinPassword((hasPinPassword) => {
-    //     if (hasPinPassword) {
-    //       LogUtil.info(`$${TAG} has pin password, router to check psd page`);
-    //       this.faceRecordRouteWithPsd(pathInfos);
-    //     } else {
-    //       LogUtil.info(`${TAG} without pin password, router to create pin page`);
-    //       let params: CreatePwdParams =
-    //         new CreatePwdParams(CREATE_PASSWORD_ENTRY_FACE_FLAG, NavEntryKey.FACE_AUTH_FEATURE_GUIDE_ENTRY);
-    //       this.pushName(pathInfos, PasswordManager.getEntryKey(), new PushParam(params));
-    //     }
-    //   });
-    // })
+    this.biometricRoute(pathInfos, NavEntryKey.FACE_SETTING_ENTRY);
   }
 
   /* instrument ignore next */
