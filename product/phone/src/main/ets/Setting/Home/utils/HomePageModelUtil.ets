@@ -492,6 +492,24 @@ export class HomePageModelUtil {
     };
   }
 
+  public static getOneConnectShareItem(): SettingItemModel {
+    return {
+      id: NavEntryKey.ONE_CONNECT_SHARE_ENTRY,
+      type: ItemType.ITEM_TYPE_STANDARD,
+      icon: { icon: $r('app.media.ic_settings_oneConnectShare') },
+      title: { content: $r('app.string.oneConnectShare') },
+      detail: {
+        type: ItemDetailType.DETAIL_TYPE_NAVIGATE,
+        icon: $r('sys.symbol.chevron_right'),
+        isSymbolIcon: true,
+        destination: NavEntryKey.ONE_CONNECT_SHARE_ENTRY,
+      },
+      onTouchEvent: async (touchType: TouchType) => {
+        await importPage(NavEntryKey.ONE_CONNECT_SHARE_ENTRY, touchType);
+      },
+    };
+  }
+
   public static getNetworkItem(): SettingItemModel {
     return {
       id: NavEntryKey.NETWORK_SETTINGS,

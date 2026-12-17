@@ -49,6 +49,7 @@
           "./src/main/ets/Setting/MoreConnection/PadCockpitSettingPage.ets",
           "./src/main/ets/Setting/MoreConnection/NFCSettingsPage.ets",
           "./src/main/ets/Setting/MoreConnection/NFC/DefaultPaymentApplicationPage.ets",
+          "./src/main/ets/Setting/MoreConnection/OneConnectSharePage.ets",
           "./src/main/ets/Setting/Application/ApplicationPage.ets",
           "./src/main/ets/Setting/Application/AppDetailPage.ets",
           "./src/main/ets/Setting/Application/DefaultBrowserPage.ets",

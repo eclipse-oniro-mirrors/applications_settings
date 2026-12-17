@@ -76,6 +76,7 @@ const PAGE_PATH_MAP: Map<string, string> = new Map<string, string>([
   [NavEntryKey.DEVICE_INTERCONNECTIVITY_ENTRY, '../../Setting/MoreConnection/DeviceInterconnectivityPage'],
   [NavEntryKey.PAD_COCKPIT_ENTRY, '../../Setting/MoreConnection/PadCockpitSettingPage'],
   [NavEntryKey.NFC_ENTRY, '../../Setting/MoreConnection/NFCSettingsPage'],
+  [NavEntryKey.ONE_CONNECT_SHARE_ENTRY, '../../Setting/MoreConnection/OneConnectSharePage'],
   [NavEntryKey.PAYMENT_APPLICATION, '../../Setting/MoreConnection/NFC/DefaultPaymentApplicationPage'],
   [NavEntryKey.MORE_COLLABORATION_SETTINGS_ENTRY, '../../Setting/MoreConnection/MoreCollaborationSettingsPage'],
   [NavEntryKey.HI_WRITE_SETTINGS_ENTRY, '../../Setting/HiWrite/HiWritePage'],

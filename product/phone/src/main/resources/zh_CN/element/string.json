@@ -3013,6 +3013,41 @@
                                 }
                    },
                    {
+                       "name":  "oneConnectShare",
+                       "value":  "统一互联分享",
+                       "attr":  {
+                                    "priority":  "translate"
+                                }
+                   },
+                   {
+                       "name":  "share_opening_time",
+                       "value":  "开启时间",
+                       "attr":  {
+                                    "priority":  "translate"
+                                }
+                   },
+                   {
+                       "name":  "share_opening_time_minutes",
+                       "value":  "%d分钟",
+                       "attr":  {
+                                    "priority":  "translate"
+                                }
+                   },
+                   {
+                       "name":  "share_opening_time_unlimited",
+                       "value":  "不自动关闭",
+                       "attr":  {
+                                    "priority":  "translate"
+                                }
+                   },
+                   {
+                       "name":  "cancel_share_time",
+                       "value":  "取消",
+                       "attr":  {
+                                    "priority":  "translate"
+                                }
+                   },
+                   {
                        "name":  "nfc_quick_toggle_title",
                        "value":  "NFC",
                        "attr":  {

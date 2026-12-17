@@ -86,6 +86,7 @@ export enum NavEntryKey {
   DEVELOP_OPTION_ENTRY = 'developer_options_settings',
   INSIGHT_INTENT_DEBUG_SETTING_ENTRY = 'insight_intent_settings',
   NFC_ENTRY = 'nfc_settings',
+  ONE_CONNECT_SHARE_ENTRY = 'one_connect_share_settings',
   BLOCK_LIST_ENTRY = 'block_list_entry',
   PAD_COCKPIT_ENTRY = 'pad_cockpit_setting',
   HOTSPOT_ENTRY = 'hotspot_data_settings',
@@ -413,6 +414,7 @@ export const pagePathMap: Map<string, string> = new Map<string, string>([
 export const PHONE_SETTING_HOME_MENU_KEYS =
   new Set([NavEntryKey.HOMEPAGE_SUGGESTION_MORE_PAGE, 'about_device',
     'wifi_entry', 'bluetooth_entry', 'mobile_network_entry', 'network_settings', 'more_connections_settings',
+    'one_connect_share_settings',
     'theme_settings', 'display_settings', 'volume_settings', 'systemui_notification_settings',
     'system_and_updates', 'application_and_service_settings', 'accessibility_feature',
     'storage_settings', 'battery', 'biometrics_and_password_settings', 'privacy_settings', 'users_accounts',

@@ -295,6 +295,26 @@
       ]
     },
     {
+      "pageTitle": "$string:oneConnectShare",
+      "pageDescription": "OneConnect share settings",
+      "entryKey": "one_connect_share_settings",
+      "params": "",
+      "path": [
+        "$string:oneConnectShare"
+      ],
+      "searchItems": [
+        {
+          "itemName": "oneConnectShare",
+          "itemTitle": "$string:oneConnectShare",
+          "itemDescription": "",
+          "icon": "$media:ic_settings_oneConnectShare",
+          "enable": "true",
+          "childItems": "",
+          "alias": "统一互联|OneConnectShare|tongyuhulian"
+        }
+      ]
+    },
+    {
       "pageTitle": "$string:projection_toggle_title",
       "pageDescription": "",
       "entryKey": "wireless_projection_settings",
