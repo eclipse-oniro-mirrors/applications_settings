@@ -41,6 +41,8 @@ import { WifiSetupIpPage } from '../wifi/WifiSetupIpPage';
 import { WifiConfigSetting } from '../wifi/WifiConfigSetting';
 import { CreateFourPinSettings } from '../password/CreateFourPinSettings';
 import PageOperation from '../../Setting/Biometrics/utils/PageOperation';
+import { Fingerprint } from '../biometricsandpassword/module/fingerprint/Fingerprint';
+import { Face } from '../biometricsandpassword/module/face/Face';
 /* instrument ignore file */
 const TAG: string = 'ExternalSettingsHome : ';
 
@@ -60,7 +62,11 @@ struct ExternalSettingsHome {
   @Builder
   myRouter(name: string, param?: Object) { // any涉及原代码适配，后续需求SR000IAJ8T中会统一整改
     // 当前Navigation只支持if-else的写法，暂无其他方式可以替代，待有新的方式替换则修改该实现
-    if (name === NavEntryKey.WIFI_PRECISION_MENU_ENTRY) {
+    if (name === NavEntryKey.FINGERPRINT_SETTING_ENTRY) {
+      Fingerprint();
+    } else if (name === NavEntryKey.FACE_SETTING_ENTRY) {
+      Face();
+    } else if (name === NavEntryKey.WIFI_PRECISION_MENU_ENTRY) {
       WifiPrecisionSetting({ params: param });
     } else if (name === NavEntryKey.OOBE_UI_EXTENSION_WIFI_ENTRY) {
       OobeWifiExtensionSettings();

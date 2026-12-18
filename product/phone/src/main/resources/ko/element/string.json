@@ -8394,6 +8394,326 @@
       {
         "name": "data_usage_management_title",
         "value": "트래픽 관리"
-      }
+      },
+        {
+            "name": "biometric_face_title",
+            "value": "Face"
+        },
+        {
+            "name": "biometric_add_face",
+            "value": "Create a new face"
+        },
+        {
+            "name": "biometric_face_item",
+            "value": "Face %d"
+        },
+        {
+            "name": "biometric_finger_item",
+            "value": "Fingerprint (%s)"
+        },
+        {
+            "name": "biometric_face_instruction",
+            "value": "Keep your face in the frame"
+        },
+        {
+            "name": "biometric_finger_instruction",
+            "value": "Press your finger on the sensor"
+        },
+        {
+            "name": "biometric_verify_password",
+            "value": "Verify password"
+        },
+        {
+            "name": "biometric_operation_success",
+            "value": "Operation successful"
+        },
+        {
+            "name": "biometric_operation_failed",
+            "value": "Operation failed"
+        },
+        {
+            "name": "biometric_delete_title",
+            "value": "Delete biometric data?"
+        },
+        {
+            "name": "biometric_delete_message",
+            "value": "Deleted data cannot be recovered"
+        },
+        {
+            "name": "biometric_delete",
+            "value": "Delete"
+        },
+        {
+            "name": "biometric_face_list",
+            "value": "Face list"
+        },
+        {
+            "name": "biometric_fingerprint_count",
+            "value": "Fingerprint list (%d/%d)"
+        },
+        {
+            "name": "auth_account_not_found",
+            "value": "Account not found"
+        },
+        {
+            "name": "auth_face_tip_angle_correct",
+            "value": "录入角度正确 "
+        },
+        {
+            "name": "auth_face_tip_boundary",
+            "value": "人脸超出边界"
+        },
+        {
+            "name": "auth_face_tip_camera_occupation",
+            "value": "相机被占用"
+        },
+        {
+            "name": "auth_face_tip_dark_strong",
+            "value": "光线太暗，获取的人脸图像太暗"
+        },
+        {
+            "name": "auth_face_tip_detection",
+            "value": "检测到人脸 "
+        },
+        {
+            "name": "auth_face_tip_detection_failed",
+            "value": "活体检测失败"
+        },
+        {
+            "name": "auth_face_tip_equipment_high",
+            "value": "设备太高，仅获取到人脸上部"
+        },
+        {
+            "name": "auth_face_tip_equipment_left",
+            "value": "设备太靠左，仅获取到人脸左部"
+        },
+        {
+            "name": "auth_face_tip_equipment_low",
+            "value": "设备太低，仅获取到人脸下部"
+        },
+        {
+            "name": "auth_face_tip_equipment_right",
+            "value": "设备太靠右，仅获取到人脸右部"
+        },
+        {
+            "name": "auth_face_tip_input",
+            "value": "正在录入"
+        },
+        {
+            "name": "auth_face_tip_light_strong",
+            "value": "光线太强，获取的人脸图像太亮"
+        },
+        {
+            "name": "auth_face_tip_lower_left",
+            "value": "请向左下方低头 "
+        },
+        {
+            "name": "auth_face_tip_lower_right",
+            "value": "请向右下方低头 "
+        },
+        {
+            "name": "auth_face_tip_many_copies",
+            "value": "检测到多张人脸"
+        },
+        {
+            "name": "auth_face_tip_many_shadow",
+            "value": "人脸阴影过多"
+        },
+        {
+            "name": "auth_face_tip_mute_disabled",
+            "value": "摄像头静音被禁用"
+        },
+        {
+            "name": "auth_face_tip_not_info",
+            "value": "没有检测到人脸信息"
+        },
+        {
+            "name": "auth_face_tip_privacy_disabled",
+            "value": "超级隐私被禁用"
+        },
+        {
+            "name": "auth_face_tip_success",
+            "value": "认证成功"
+        },
+        {
+            "name": "auth_face_tip_switch",
+            "value": "人脸有切换"
+        },
+        {
+            "name": "auth_face_tip_too_close",
+            "value": "人脸距离设备过近"
+        },
+        {
+            "name": "auth_face_tip_too_far",
+            "value": "人脸距离设备过远"
+        },
+        {
+            "name": "auth_face_tip_too_fast",
+            "value": "用户人脸移动太快"
+        },
+        {
+            "name": "auth_face_tip_turn_downward",
+            "value": "请向下低头"
+        },
+        {
+            "name": "auth_face_tip_turn_left",
+            "value": "请向左转头"
+        },
+        {
+            "name": "auth_face_tip_turn_right",
+            "value": "请向右转头"
+        },
+        {
+            "name": "auth_face_tip_turn_top",
+            "value": "请向上抬头"
+        },
+        {
+            "name": "auth_face_tip_up_to_it",
+            "value": "没有正视摄像头"
+        },
+        {
+            "name": "auth_face_tip_upper_left",
+            "value": "请向左上方抬头 "
+        },
+        {
+            "name": "auth_face_tip_upper_right",
+            "value": "请向右上方抬头 "
+        },
+        {
+            "name": "auth_finger_print_tip_cannot_read",
+            "value": "缺少运动，指纹图像无法读取"
+        },
+        {
+            "name": "auth_finger_print_tip_damp",
+            "value": "手指过于潮湿"
+        },
+        {
+            "name": "auth_finger_print_tip_dirt",
+            "value": "传感器可疑或检测到污垢"
+        },
+        {
+            "name": "auth_finger_print_tip_entered",
+            "value": "当前在录入的指纹此前已录入过"
+        },
+        {
+            "name": "auth_finger_print_tip_incomplete",
+            "value": "快速移动，指纹图像不完整"
+        },
+        {
+            "name": "auth_finger_print_tip_noise",
+            "value": "指纹图像噪声太大"
+        },
+        {
+            "name": "auth_finger_print_tip_part",
+            "value": "仅检测到部分指纹图像"
+        },
+        {
+            "name": "auth_finger_print_tip_press",
+            "value": "请按下手指"
+        },
+        {
+            "name": "auth_input_progress",
+            "value": "Input in progress"
+        },
+        {
+            "name": "auth_invalid",
+            "value": "Invalid authentication"
+        },
+        {
+            "name": "auth_levels_not_supported",
+            "value": "Unsupported authentication levels"
+        },
+        {
+            "name": "auth_locked",
+            "value": "Identity verification has been locked"
+        },
+        {
+            "name": "auth_not_pass_expired",
+            "value": "Password expired"
+        },
+        {
+            "name": "auth_not_pass_pattern",
+            "value": "Please set a password or pattern first"
+        },
+        {
+            "name": "auth_not_trust",
+            "value": "Unsupported trust levels"
+        },
+        {
+            "name": "auth_operation_cancel",
+            "value": "The operation has been cancelled"
+        },
+        {
+            "name": "auth_operation_timeout",
+            "value": "Operation timeout"
+        },
+        {
+            "name": "auth_pin_timeout",
+            "value": "The PIN code has expired"
+        },
+        {
+            "name": "auth_restricted",
+            "value": "Restricted account"
+        },
+        {
+            "name": "auth_service_anomaly",
+            "value": "The system service is working abnormally"
+        },
+        {
+            "name": "auth_service_busy",
+            "value": "The service is busy."
+        },
+        {
+            "name": "auth_successful_identification",
+            "value": "Successful identification"
+        },
+        {
+            "name": "auth_token_invalid",
+            "value": "The token is invalid. Please operate again"
+        },
+        {
+            "name": "auth_type_not_supported",
+            "value": "Unsupported authentication types"
+        },
+        {
+            "name": "auth_user_failed",
+            "value": "Authentication failed"
+        },
+        {
+            "name": "auth_voucher_failed",
+            "value": "Credential complexity verification failed"
+        },
+        {
+            "name": "auth_voucher_max",
+            "value": "The number of credentials has reached the upper limit"
+        },
+        {
+            "name": "auth_voucher_null",
+            "value": "The credential does not exist"
+        },
+        {
+            "name": "face_input_box",
+            "value": "Keep your face within the viewfinder"
+        },
+        {
+            "name": "finger_print_data_input",
+            "value": "Press the sensing area slightly with your fingers"
+        },
+        {
+            "name": "restart_data_input",
+            "value": "Re-enter"
+        },
+        {
+            "name": "face_input_name",
+            "value": "Face entry"
+        },
+        {
+            "name": "biometric_face_already_enrolled",
+            "value": "Face information has already been enrolled. Delete it and try again."
+        },
+        {
+            "name": "biometric_fingerprint_limit",
+            "value": "The quantity limit has been reached. Delete an entry before creating a new one."
+        }
     ]
 }

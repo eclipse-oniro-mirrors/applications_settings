@@ -1,0 +1,14 @@
+<svg t="1752713398027" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7777" width="256" height="256">
+
+    <path d="M64 178 L64 62 L162 62"
+          fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="square" p-id="7780"></path>
+
+    <path d="M959 178 L959 62 L861 62"
+          fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="square" p-id="7780"></path>
+
+    <path d="M959 850 L959 966 L861 966"
+          fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="square" p-id="7781"></path>
+
+    <path d="M64 850 L64 966 L162 966"
+          fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="square" p-id="7781"></path>
+</svg>

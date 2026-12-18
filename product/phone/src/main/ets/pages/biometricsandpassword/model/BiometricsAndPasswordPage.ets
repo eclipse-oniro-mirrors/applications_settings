@@ -53,6 +53,12 @@ import {
 } from '../../password/controller/PasswordEntryController';
 import { MenuGroup } from '@ohos/settings.common/src/main/ets/core/model/menu/SettingsMenu';
 import CommonEntryMenuStyle from './CommonEntryMenuStyle';
+import { MenuController } from '@ohos/settings.common/src/main/ets/core/controller/MenuController';
+import { Controller } from '@ohos/settings.common/src/main/ets/core/controller/Controller';
+import { NavEntryKey } from '@ohos/settings.common/src/main/ets/utils/Consts';
+import { PasswordUtil } from '@ohos/settings.common/src/main/ets/utils/PasswordUtil';
+import { osAccount } from '@kit.BasicServicesKit';
+import { ExportPageController } from '../../home/controller/ExportPageController';
 
 /* instrument ignore file */
 export const LOCK_SCREEN_PASSWORD_KEY: string = 'lock_screen_password_title';
@@ -190,6 +196,25 @@ class CountDownMessageTextStyle extends TitleTextStyle {
  *
  * @since 2023-01-07
  */
+class BiometricEntryController extends MenuController {
+  static create(menu: SettingsBaseMenu): Controller {
+    return new BiometricEntryController(menu);
+  }
+
+  onMenuClick(): boolean {
+    const pathInfos = this.menu.pathInfos;
+    if (pathInfos) {
+      const router = new ExportPageController();
+      if (this.menu.key === NavEntryKey.FACE_SETTING_ENTRY) {
+        router.faceRecordRoute(pathInfos);
+      } else {
+        router.fingerPrintRoute(pathInfos);
+      }
+    }
+    return true;
+  }
+}
+
 export class BiometricsAndPasswordPage extends SettingHeaderPage {
   private tag: string = 'BiometricsAndPasswordPage: ';
   private cardStyle?: GroupStyle;
@@ -231,11 +256,46 @@ export class BiometricsAndPasswordPage extends SettingHeaderPage {
       ]);
     }
 
+    this.addBiometricMenus(pathInfos, params);
+
     const PRODUCT_MODEL: string = 'const.product.model';
     const PRODUCT_MODEL_EMULATOR: string = 'emulator';
     let productModel: string = SystemParamUtil.getParam(PRODUCT_MODEL, '');
     this.refreshUi();
     EnableUtils.setItemEnable(this);
+  }
+
+  private addBiometricMenus(pathInfos: NavPathStack, params: PushParam): void {
+    const menus: SettingsBaseMenu[] = [];
+    if (PasswordUtil.isBiometricSupported(osAccount.AuthType.FACE)) {
+      menus.push(new NavigationEntry({
+        key: NavEntryKey.FACE_SETTING_ENTRY,
+        index: 200,
+        title: $r('app.string.biometric_face_title'),
+        symbolIcon: $r('sys.symbol.chevron_right'),
+        controller: { createControllerConstructorInter: BiometricEntryController.create },
+        pathInfos: pathInfos,
+        navRouterParam: params,
+        style: this.entryStyle
+      }));
+    }
+    if (PasswordUtil.isBiometricSupported(osAccount.AuthType.FINGERPRINT)) {
+      menus.push(new NavigationEntry({
+        key: NavEntryKey.FINGERPRINT_SETTING_ENTRY,
+        index: 201,
+        title: $r('app.string.fingerprint_settings_title'),
+        symbolIcon: $r('sys.symbol.chevron_right'),
+        controller: { createControllerConstructorInter: BiometricEntryController.create },
+        pathInfos: pathInfos,
+        navRouterParam: params,
+        style: this.entryStyle
+      }));
+    }
+    if (menus.length > 0) {
+      this.addMenus([new CardMenuSection({
+        key: 'biometric_settings', index: 301, style: this.cardStyle
+      }, menus)]);
+    }
   }
 
   private addLockPsdMenu(pathInfos: NavPathStack, params: PushParam): SettingsBaseMenu {

@@ -32,6 +32,8 @@ export default class BiometricsDisable extends MdmDisable {
       NavEntryKey.CHANGE_LOCK_SCREEN_PASSWORD_ENTRY,
       NavEntryKey.CLOSE_LOCK_SCREEN_PASSWORD_ENTRY,
       NavEntryKey.DISABLE_OLD_LOCK_SCREEN_PASSWORD_ENTRY,
+      NavEntryKey.FINGERPRINT_SETTING_ENTRY,
+      NavEntryKey.FACE_SETTING_ENTRY,
     ]);
   }
 

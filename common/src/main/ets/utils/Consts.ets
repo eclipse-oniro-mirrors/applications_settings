@@ -355,6 +355,7 @@ export const pagePathMap: Map<string, string> = new Map<string, string>([
   [NavEntryKey.MORE_CONNECTION_ENTRY, '../moreconnection/MoreConnectionSettings'],
   [NavEntryKey.BIOMETRICS_PASSWORD_ENTRY, '../biometricsandpassword/BiometricsAndPasswordSettings'],
   [NavEntryKey.FINGERPRINT_SETTING_ENTRY, '../biometricsandpassword/module/fingerprint/Fingerprint'],
+  [NavEntryKey.FACE_SETTING_ENTRY, '../biometricsandpassword/module/face/Face'],
   [NavEntryKey.APPLICATION_SERVICE_ENTRY, '../applicationandservice/ApplicationAndServiceSettings'],
   [NavEntryKey.STORAGE_ENTRY, '../storage/StorageSettings'],
   [NavEntryKey.BATTERY_ENTRY, '../battery/BatterySettings'],

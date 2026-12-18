@@ -9449,6 +9449,326 @@
                        "attr":  {
                                     "priority":  "translate"
                                 }
-                   }
-               ]
+                   },
+        {
+            "name": "biometric_face_title",
+            "value": "人脸"
+        },
+        {
+            "name": "biometric_add_face",
+            "value": "新建人脸"
+        },
+        {
+            "name": "biometric_face_item",
+            "value": "人脸%d"
+        },
+        {
+            "name": "biometric_finger_item",
+            "value": "指纹(%s)"
+        },
+        {
+            "name": "biometric_face_instruction",
+            "value": "保持面部在取景框内"
+        },
+        {
+            "name": "biometric_finger_instruction",
+            "value": "手指按压感应区"
+        },
+        {
+            "name": "biometric_verify_password",
+            "value": "验证密码"
+        },
+        {
+            "name": "biometric_operation_success",
+            "value": "操作成功"
+        },
+        {
+            "name": "biometric_operation_failed",
+            "value": "操作失败"
+        },
+        {
+            "name": "biometric_delete_title",
+            "value": "删除生物识别数据？"
+        },
+        {
+            "name": "biometric_delete_message",
+            "value": "删除后数据不可恢复"
+        },
+        {
+            "name": "biometric_delete",
+            "value": "删除"
+        },
+        {
+            "name": "biometric_face_list",
+            "value": "人脸列表"
+        },
+        {
+            "name": "biometric_fingerprint_count",
+            "value": "指纹列表（%d/%d）"
+        },
+        {
+            "name": "auth_account_not_found",
+            "value": "未找到账户"
+        },
+        {
+            "name": "auth_face_tip_angle_correct",
+            "value": "录入角度正确 "
+        },
+        {
+            "name": "auth_face_tip_boundary",
+            "value": "人脸超出边界"
+        },
+        {
+            "name": "auth_face_tip_camera_occupation",
+            "value": "相机被占用"
+        },
+        {
+            "name": "auth_face_tip_dark_strong",
+            "value": "光线太暗，获取的人脸图像太暗"
+        },
+        {
+            "name": "auth_face_tip_detection",
+            "value": "检测到人脸 "
+        },
+        {
+            "name": "auth_face_tip_detection_failed",
+            "value": "活体检测失败"
+        },
+        {
+            "name": "auth_face_tip_equipment_high",
+            "value": "设备太高，仅获取到人脸上部"
+        },
+        {
+            "name": "auth_face_tip_equipment_left",
+            "value": "设备太靠左，仅获取到人脸左部"
+        },
+        {
+            "name": "auth_face_tip_equipment_low",
+            "value": "设备太低，仅获取到人脸下部"
+        },
+        {
+            "name": "auth_face_tip_equipment_right",
+            "value": "设备太靠右，仅获取到人脸右部"
+        },
+        {
+            "name": "auth_face_tip_input",
+            "value": "正在录入"
+        },
+        {
+            "name": "auth_face_tip_light_strong",
+            "value": "光线太强，获取的人脸图像太亮"
+        },
+        {
+            "name": "auth_face_tip_lower_left",
+            "value": "请向左下方低头 "
+        },
+        {
+            "name": "auth_face_tip_lower_right",
+            "value": "请向右下方低头 "
+        },
+        {
+            "name": "auth_face_tip_many_copies",
+            "value": "检测到多张人脸"
+        },
+        {
+            "name": "auth_face_tip_many_shadow",
+            "value": "人脸阴影过多"
+        },
+        {
+            "name": "auth_face_tip_mute_disabled",
+            "value": "摄像头静音被禁用"
+        },
+        {
+            "name": "auth_face_tip_not_info",
+            "value": "没有检测到人脸信息"
+        },
+        {
+            "name": "auth_face_tip_privacy_disabled",
+            "value": "超级隐私被禁用"
+        },
+        {
+            "name": "auth_face_tip_success",
+            "value": "认证成功"
+        },
+        {
+            "name": "auth_face_tip_switch",
+            "value": "人脸有切换"
+        },
+        {
+            "name": "auth_face_tip_too_close",
+            "value": "人脸距离设备过近"
+        },
+        {
+            "name": "auth_face_tip_too_far",
+            "value": "人脸距离设备过远"
+        },
+        {
+            "name": "auth_face_tip_too_fast",
+            "value": "用户人脸移动太快"
+        },
+        {
+            "name": "auth_face_tip_turn_downward",
+            "value": "请向下低头"
+        },
+        {
+            "name": "auth_face_tip_turn_left",
+            "value": "请向左转头"
+        },
+        {
+            "name": "auth_face_tip_turn_right",
+            "value": "请向右转头"
+        },
+        {
+            "name": "auth_face_tip_turn_top",
+            "value": "请向上抬头"
+        },
+        {
+            "name": "auth_face_tip_up_to_it",
+            "value": "没有正视摄像头"
+        },
+        {
+            "name": "auth_face_tip_upper_left",
+            "value": "请向左上方抬头 "
+        },
+        {
+            "name": "auth_face_tip_upper_right",
+            "value": "请向右上方抬头 "
+        },
+        {
+            "name": "auth_finger_print_tip_cannot_read",
+            "value": "缺少运动，指纹图像无法读取"
+        },
+        {
+            "name": "auth_finger_print_tip_damp",
+            "value": "手指过于潮湿"
+        },
+        {
+            "name": "auth_finger_print_tip_dirt",
+            "value": "传感器可疑或检测到污垢"
+        },
+        {
+            "name": "auth_finger_print_tip_entered",
+            "value": "当前在录入的指纹此前已录入过"
+        },
+        {
+            "name": "auth_finger_print_tip_incomplete",
+            "value": "快速移动，指纹图像不完整"
+        },
+        {
+            "name": "auth_finger_print_tip_noise",
+            "value": "指纹图像噪声太大"
+        },
+        {
+            "name": "auth_finger_print_tip_part",
+            "value": "仅检测到部分指纹图像"
+        },
+        {
+            "name": "auth_finger_print_tip_press",
+            "value": "请按下手指"
+        },
+        {
+            "name": "auth_input_progress",
+            "value": "录入中"
+        },
+        {
+            "name": "auth_invalid",
+            "value": "无效认证"
+        },
+        {
+            "name": "auth_levels_not_supported",
+            "value": "不支持的认证等级"
+        },
+        {
+            "name": "auth_locked",
+            "value": "身份验证已锁定"
+        },
+        {
+            "name": "auth_not_pass_expired",
+            "value": "密码过期"
+        },
+        {
+            "name": "auth_not_pass_pattern",
+            "value": "请先设置密码或者图案"
+        },
+        {
+            "name": "auth_not_trust",
+            "value": "不支持的信任级别"
+        },
+        {
+            "name": "auth_operation_cancel",
+            "value": "操作已取消"
+        },
+        {
+            "name": "auth_operation_timeout",
+            "value": "操作超时"
+        },
+        {
+            "name": "auth_pin_timeout",
+            "value": "PIN码已过期"
+        },
+        {
+            "name": "auth_restricted",
+            "value": "受限账户"
+        },
+        {
+            "name": "auth_service_anomaly",
+            "value": "系统服务工作异常"
+        },
+        {
+            "name": "auth_service_busy",
+            "value": "服务正忙"
+        },
+        {
+            "name": "auth_successful_identification",
+            "value": "识别成功"
+        },
+        {
+            "name": "auth_token_invalid",
+            "value": "令牌无效，请重新操作"
+        },
+        {
+            "name": "auth_type_not_supported",
+            "value": "不支持的认证类型"
+        },
+        {
+            "name": "auth_user_failed",
+            "value": "认证失败"
+        },
+        {
+            "name": "auth_voucher_failed",
+            "value": "凭据复杂性验证失败"
+        },
+        {
+            "name": "auth_voucher_max",
+            "value": "凭据数量达到上限"
+        },
+        {
+            "name": "auth_voucher_null",
+            "value": "凭据不存在"
+        },
+        {
+            "name": "face_input_box",
+            "value": "保持面部在取景框内"
+        },
+        {
+            "name": "finger_print_data_input",
+            "value": "手指稍用力按压感应区"
+        },
+        {
+            "name": "restart_data_input",
+            "value": "重新录入"
+        },
+        {
+            "name": "face_input_name",
+            "value": "人脸录入"
+        },
+        {
+            "name": "biometric_face_already_enrolled",
+            "value": "已录入人脸信息请删除后重试"
+        },
+        {
+            "name": "biometric_fingerprint_limit",
+            "value": "已达到数量限制，请删除后新建"
+        }
+    ]
 }
