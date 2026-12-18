@@ -90,6 +90,7 @@ function homePage(): SettingPageModel {
           HomePageModelUtil.getMobileItem(),
           HomePageModelUtil.getNetworkItem(),
           HomePageModelUtil.getMoreConnectionItem(),
+          HomePageModelUtil.getOneConnectShareItem(),
         ]
       },
       {

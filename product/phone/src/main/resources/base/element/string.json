@@ -2931,6 +2931,41 @@
                                 }
                    },
                    {
+                       "name":  "oneConnectShare",
+                       "value":  "Unified interconnect sharing",
+                       "attr":  {
+                                    "priority":  "LT"
+                                }
+                   },
+                   {
+                       "name":  "share_opening_time",
+                       "value":  "Opening time",
+                       "attr":  {
+                                    "priority":  "LT"
+                                }
+                   },
+                   {
+                       "name":  "share_opening_time_minutes",
+                       "value":  "%d min",
+                       "attr":  {
+                                    "priority":  "LT"
+                                }
+                   },
+                   {
+                       "name":  "share_opening_time_unlimited",
+                       "value":  "No auto close",
+                       "attr":  {
+                                    "priority":  "LT"
+                                }
+                   },
+                   {
+                       "name":  "cancel_share_time",
+                       "value":  "Cancel",
+                       "attr":  {
+                                    "priority":  "LT"
+                                }
+                   },
+                   {
                        "name":  "nfc_quick_toggle_title",
                        "value":  "NFC",
                        "attr":  {
