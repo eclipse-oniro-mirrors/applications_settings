@@ -304,7 +304,7 @@ void ModalUICallback::OnRelease(int32_t releaseCode)
     if (this->baseContext != nullptr && this->baseContext->inputMethodExtensionContext != nullptr) {
         auto imfContext = this->baseContext->inputMethodExtensionContext;
         int32_t result = imfContext->NotifyImeModalWindowStateChanged(SETTINGS_PACKAGE_NAME, 1);
-        SETTING_LOG_INFO("OnRelease notify result = %{public}d", result");
+        SETTING_LOG_INFO("OnRelease notify result = %{public}d", result);
     }
 #endif
     this->CloseModalUI();
