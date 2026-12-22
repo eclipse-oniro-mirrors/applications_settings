@@ -39,6 +39,7 @@ ohos_shared_library("cj_settings_ffi") {
     "napi:cj_bind_ffi",
     "napi:cj_bind_native",
     "os_account:os_account_innerkits",
+    "samgr:samgr_proxy",
   ]
 
   branch_protector_ret = "pac_ret"
