@@ -200,6 +200,13 @@ bool StartUiExtensionAbility(OHOS::AAFwk::Want &request, std::shared_ptr<BaseCon
         SETTING_LOG_ERROR("UIContent is nullptr");
         return false;
     }
+    #ifdef SETTINGS_SUPPORT_IMF
+    if (asyncContext->inputMethodExtensionContext != nullptr) {
+        auto imfContext = asyncContext->inputMethodExtensionContext;
+        int32_t result = imfContext->NotifyImeModalWindowStateChanged(SETTINGS_PACKAGE_NAME, 0);
+        SETTING_LOG_INFO("notify result = %{public}d", result);
+    }
+    #endif
     std::string info = uiContent->GetContentInfo();
     auto callback = std::make_shared<ModalUICallback>(asyncContext);
     OHOS::Ace::ModalUIExtensionCallbacks extensionCallbacks = {
@@ -236,7 +243,6 @@ OHOS::Ace::UIContent* GetUIContent(std::shared_ptr<BaseContext> &asyncContext)
         if (asyncContext->inputMethodExtensionContext != nullptr) {
             SETTING_LOG_INFO("get uiContext by inputMethodExtensionContext ability context");
             uiContent = asyncContext->inputMethodExtensionContext->GetUIContent();
-            asyncContext->inputMethodExtensionContext->NotifyImeModalWindowStateChanged(SETTINGS_PACKAGE_NAME, 0);
         }
         #endif
     }
@@ -282,8 +288,9 @@ void ModalUICallback::OnRelease(int32_t releaseCode)
 #ifdef SETTINGS_SUPPORT_IMF
     SETTING_LOG_INFO("OnRelease");
     if (this->baseContext != nullptr && this->baseContext->inputMethodExtensionContext != nullptr) {
-        SETTING_LOG_INFO("NotifyImeModalWindowStateChanged close");
-        this->baseContext->inputMethodExtensionContext->NotifyImeModalWindowStateChanged(SETTINGS_PACKAGE_NAME, 1);
+        auto imfContext = this->baseContext->inputMethodExtensionContext;
+        int32_t result = imfContext->NotifyImeModalWindowStateChanged(SETTINGS_PACKAGE_NAME, 1);
+        SETTING_LOG_INFO("OnRelease notify result = %{public}d", result);
     }
 #endif
     this->CloseModalUI();
@@ -303,8 +310,9 @@ void ModalUICallback::OnError(int32_t code, const std::string &name, const std::
 {
 #ifdef SETTINGS_SUPPORT_IMF
     if (this->baseContext != nullptr && this->baseContext->inputMethodExtensionContext != nullptr) {
-        SETTING_LOG_INFO("NotifyImeModalWindowStateChanged close");
-        this->baseContext->inputMethodExtensionContext->NotifyImeModalWindowStateChanged(SETTINGS_PACKAGE_NAME, 1);
+        auto imfContext = this->baseContext->inputMethodExtensionContext;
+        int32_t result = imfContext->NotifyImeModalWindowStateChanged(SETTINGS_PACKAGE_NAME, 1);
+        SETTING_LOG_ERROR("OnError result = %{public}d", result);
     }
 #endif
     SETTING_LOG_INFO("ModalUICallback::OnError %{public}s", message.c_str());
